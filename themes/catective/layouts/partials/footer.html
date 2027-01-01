@@ -1,8 +1,12 @@
-<footer  class="font-mono font-bold text-center bg-neutral-700 pb-[0.1rem] pt-[0.5rem] border-t-[0.3rem] border-black w-full">
+<footer class="font-mono font-bold text-center bg-neutral-700 pb-[0.1rem] pt-[0.5rem] border-t-[0.3rem] border-black w-full">
     <div>
-        <ul class="justify-center  flex gap-[1rem] ">
+        <ul class="justify-center flex gap-[1rem]">
             {{ partial "social-links.html" . }}
         </ul>
-        <p class="text-lg my-2 text-black">&copy; {{ now.Year }} {{ site.Params.sitename | default "amirany.ir" }}</p>
+        <p class="text-lg my-2 text-black">&copy; 2026–<span id="current-year">{{ now.Year }}</span> {{ site.Params.sitename | default "amirany.ir" }}</p>
     </div>
 </footer>
+
+<script>
+    document.getElementById("current-year").textContent = new Date().getFullYear();
+</script>
